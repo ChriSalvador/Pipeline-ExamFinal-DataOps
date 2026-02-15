@@ -1,0 +1,44 @@
+{
+	"name": "ls_adls_stage",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_lake",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"archivo": {
+				"type": "string",
+				"defaultValue": "default"
+			},
+			"ruta": {
+				"type": "string",
+				"defaultValue": "default"
+			},
+			"etapa": {
+				"type": "string",
+				"defaultValue": "stage"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat(dataset().archivo,'.parquet')",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().ruta",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().archivo",
+					"type": "Expression"
+				}
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
