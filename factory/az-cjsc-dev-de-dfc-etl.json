@@ -1,0 +1,9 @@
+{
+	"name": "az-cjsc-dev-de-dfc-etl",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "6e0f875a-9ce0-481e-8e02-7a4e2c384731",
+		"tenantId": "cb4557c4-7124-47ee-b2db-89ee9def6a20"
+	}
+}
